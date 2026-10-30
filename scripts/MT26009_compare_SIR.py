@@ -244,10 +244,9 @@ plot_data = {
     "Removed": {
         "grid": grid_removed,
         "sir": sir["R_SIR"].to_numpy(),
-        "sd": np.sqrt(
-            baseline["R_SD"].to_numpy(dtype=float) ** 2
-            + baseline["D_SD"].to_numpy(dtype=float) ** 2
-        ),
+        # The aggregate stores separate R and D standard deviations but
+        # not their covariance. Do not combine them as if independent.
+        "sd": None,
         "title": "Removed Population",
         "ylabel": "Recovered + Dead Individuals",
     },
@@ -264,13 +263,14 @@ for name, data in plot_data.items():
         label="Spatial grid model (10-seed mean)",
     )
 
-    ax.fill_between(
-        days,
-        np.maximum(data["grid"] - data["sd"], 0),
-        data["grid"] + data["sd"],
-        alpha=0.15,
-        label="Grid model ±1 SD",
-    )
+    if data["sd"] is not None:
+        ax.fill_between(
+            days,
+            np.maximum(data["grid"] - data["sd"], 0),
+            data["grid"] + data["sd"],
+            alpha=0.15,
+            label="Grid model ±1 SD",
+        )
 
     ax.plot(
         days,
