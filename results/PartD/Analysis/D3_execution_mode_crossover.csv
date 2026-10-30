@@ -1,0 +1,16 @@
+Experiment,Configuration,Repetitions,MedianSeconds,MinSeconds,MaxSeconds,StdDevSeconds,SpreadSeconds,N,Mode
+D3_ThreadCreationVsPool,N50_sequential_T8,5,0.010187,0.010126,0.010494,0.000149,0.000368,50,sequential
+D3_ThreadCreationVsPool,N50_thread-per-day_T8,5,0.302379,0.295612,0.304371,0.003597,0.008759,50,thread-per-day
+D3_ThreadCreationVsPool,N50_thread-pool_T8,5,0.014814,0.014362,0.015279,0.000351,0.000917,50,thread-pool
+D3_ThreadCreationVsPool,N100_sequential_T8,5,0.041464,0.041095,0.053984,0.005483,0.012889,100,sequential
+D3_ThreadCreationVsPool,N100_thread-per-day_T8,5,0.313049,0.301187,0.314137,0.005454,0.01295,100,thread-per-day
+D3_ThreadCreationVsPool,N100_thread-pool_T8,5,0.025348,0.024507,0.026022,0.000558,0.001515,100,thread-pool
+D3_ThreadCreationVsPool,N250_sequential_T8,5,0.264181,0.259336,0.27372,0.006818,0.014384,250,sequential
+D3_ThreadCreationVsPool,N250_thread-per-day_T8,5,0.377614,0.371845,0.406955,0.013858,0.03511,250,thread-per-day
+D3_ThreadCreationVsPool,N250_thread-pool_T8,5,0.122811,0.121455,0.123701,0.000935,0.002246,250,thread-pool
+D3_ThreadCreationVsPool,N500_sequential_T8,5,1.03952,1.03278,1.07726,0.020938,0.04448,500,sequential
+D3_ThreadCreationVsPool,N500_thread-per-day_T8,5,0.65153,0.644036,0.658641,0.005225,0.014605,500,thread-per-day
+D3_ThreadCreationVsPool,N500_thread-pool_T8,5,0.465059,0.458714,0.478889,0.007735,0.020175,500,thread-pool
+D3_ThreadCreationVsPool,N1000_sequential_T8,5,4.39352,4.33195,4.39901,0.028527,0.06706,1000,sequential
+D3_ThreadCreationVsPool,N1000_thread-per-day_T8,5,1.8541,1.84129,1.86613,0.011128,0.02484,1000,thread-per-day
+D3_ThreadCreationVsPool,N1000_thread-pool_T8,5,1.80986,1.80551,1.81416,0.003068,0.00865,1000,thread-pool

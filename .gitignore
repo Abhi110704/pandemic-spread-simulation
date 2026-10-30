@@ -1,0 +1,59 @@
+﻿# Build products
+/build/
+/out/
+/x64/
+/Debug/
+/Release/
+*.obj
+*.o
+*.exe
+*.dll
+*.lib
+*.pdb
+*.ilk
+*.pch
+*.idb
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.VC.opendb
+
+# CMake / Visual Studio generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+*.vcxproj
+*.vcxproj.filters
+*.sln
+.vs/
+
+# Generated snapshots and temporary test outputs
+*.ppm
+/results/snapshot_failure/
+/results/test_run/
+
+# Python generated files
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local Git/editor files
+.DS_Store
+Thumbs.db
+
+# Superseded Part D root-level backups and generated snapshots
+/results/PartD/*.csv
+/results/PartD/*.json
+
+# Superseded Part E experiments and pilot runs
+/results/PartE/Experiment_20261030_221050/
+/results/PartE/Experiment_20261031_005448/
+/results/PartE/pilot/
+/results/PartE/*.csv
+/results/PartE/*.log
+
+# Temporary smoke-test and diagnostic outputs in results root
+/results/*.csv
+/results/*.log

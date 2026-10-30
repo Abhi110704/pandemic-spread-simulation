@@ -1,0 +1,9 @@
+﻿{
+    "CPU":  "AMD Ryzen 7 5800H with Radeon Graphics",
+    "PhysicalCores":  8,
+    "LogicalCores":  16,
+    "RAM_GB":  23.34,
+    "OS":  "Microsoft Windows 11 Home Single Language",
+    "Compiler":  "MSVC (CMake / Visual Studio)",
+    "Build":  "Release"
+}

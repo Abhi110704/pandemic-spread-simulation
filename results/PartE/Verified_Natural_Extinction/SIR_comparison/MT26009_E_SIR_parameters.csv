@@ -1,0 +1,2 @@
+Model,Population,InitialSusceptible,InitialInfected,InitialRecovered,InfectiousDays,Gamma,FittedBeta,FittedR0,ObservationStartDay,ObservationEndDay,ObservationCount,CalibrationTarget,CalibrationObjective,GridComparisonRemoved,Solver
+Standard deterministic SIR,250000,249990.0,10.0,0,7.0,0.14285714285714285,0.18293886844813775,1.2805720791369644,0,881,882,Full baseline mean infected curve,Mean normalized squared error,Grid recovered + grid deaths,SciPy solve_ivp RK45
