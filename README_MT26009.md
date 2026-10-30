@@ -65,6 +65,8 @@ The automated validation covers thread counts 1, 2, 3, 4, 7, 8, and 16, with all
 - CSV output containing peak infection, peak day, total infected, deaths, and simulated days.
 - Dispatch deadline: already-running simulations are allowed to finish; simulations not yet started are reported as missing.
 
+**Completion order vs. submission order:** Results are consumed as soon as each asynchronous simulation finishes. This avoids head-of-line blocking: a slow early job does not delay reporting later jobs that have already completed, so progress reflects actual completed work. In submission-order handling, completed later jobs would need to wait in a buffer until every earlier submitted job had finished, which can delay progress and CSV updates. The order in which summaries are written does not change the independent simulation results.
+
 ### Part D — Performance Analysis
 
 The benchmark harness covers:
