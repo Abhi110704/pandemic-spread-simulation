@@ -107,6 +107,10 @@ The verified natural-extinction experiment contains 70 runs across seven setting
 
 The SIR comparison uses a fitted transmission parameter. It compares two different modelling approaches; the spatial grid and homogeneous SIR model are not expected to produce identical trajectories.
 
+## AI Tool Usage
+
+This assignment used ChatGPT as an auxiliary development and documentation aid. The disclosure, scope of assistance, representative prompts, and human verification responsibilities are documented in [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+
 ## 3. Project Structure
 
 ```text
