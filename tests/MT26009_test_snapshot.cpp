@@ -4,13 +4,54 @@
  * Project: CSE600 Assignment 3
  * Description: Tests blocking and bounded asynchronous PPM snapshots.
  */
+
 #include "MT26009_snapshot.hpp"
-#include <cassert>
+
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
-#include <string>
 #include <stdexcept>
+#include <string>
+
+namespace {
+
+void check(bool condition, const std::string& message) {
+    if (!condition) {
+        throw std::runtime_error(message);
+    }
+}
+
+std::string readPpmHeader(std::ifstream& input) {
+    std::string line;
+
+    std::getline(input, line);
+    check(line == "P6", "PPM magic number must be P6.");
+
+    std::getline(input, line);
+    check(line == "2 2", "PPM dimensions must be 2 2.");
+
+    std::getline(input, line);
+    check(line == "255", "PPM maximum value must be 255.");
+
+    return line;
+}
+
+std::string readFirstPixel(const std::string& path) {
+    check(std::filesystem::exists(path), "Snapshot file does not exist: " + path);
+
+    std::ifstream input(path, std::ios::binary);
+    check(input.is_open(), "Could not open snapshot file: " + path);
+
+    readPpmHeader(input);
+
+    char pixel[3] = {};
+    input.read(pixel, 3);
+
+    check(input.gcount() == 3, "Snapshot does not contain a complete RGB pixel: " + path);
+
+    return std::string(pixel, 3);
+}
 
 void testSnapshotFailureHandling() {
     using namespace mt26009;
@@ -23,9 +64,7 @@ void testSnapshotFailureHandling() {
     // Create a regular file where the writer expects a directory.
     {
         std::ofstream file(blocker);
-        if (!file) {
-            throw std::runtime_error("Could not create snapshot blocker file.");
-        }
+        check(file.is_open(), "Could not create snapshot blocker file.");
         file << "not a directory";
     }
 
@@ -37,11 +76,10 @@ void testSnapshotFailureHandling() {
         writer.submit(1, grid);
         writer.finish();
 
-        if (writer.snapshotsSubmitted() != 1)
-            throw std::runtime_error("Blocking submission count is incorrect.");
-
-        if (writer.failures().size() != 1)
-            throw std::runtime_error("Blocking write failure was not reported.");
+        check(writer.snapshotsSubmitted() == 1,
+              "Blocking submission count is incorrect.");
+        check(writer.failures().size() == 1,
+              "Blocking write failure was not reported.");
     }
 
     // Test asynchronous failure reporting and queue draining.
@@ -53,67 +91,84 @@ void testSnapshotFailureHandling() {
         writer.submit(3, grid); // Forces the oldest future to be collected.
         writer.finish();
 
-        if (writer.snapshotsSubmitted() != 3)
-            throw std::runtime_error("Async submission count is incorrect.");
-
-        if (writer.failures().size() != 3)
-            throw std::runtime_error("Async write failures were not all reported.");
+        check(writer.snapshotsSubmitted() == 3,
+              "Async submission count is incorrect.");
+        check(writer.failures().size() == 3,
+              "Async write failures were not all reported.");
     }
 
     std::filesystem::remove(blocker);
     std::cout << "[PASS] Blocking and asynchronous snapshot failure handling\n";
 }
 
+} // namespace
+
 int main() {
-    testSnapshotFailureHandling();
-    using namespace mt26009;
-    const std::string dir = "MT26009_snapshot_test_output";
-    std::filesystem::remove_all(dir);
-    Grid grid(4);
-    grid[0].state = State::I;
-    grid[1].state = State::R;
-    grid[2].state = State::V;
-    grid[3].state = State::D;
+    try {
+        testSnapshotFailureHandling();
 
-    {
-        SnapshotWriter writer(dir + "/blocking", SnapshotMode::Blocking, 1, 0);
-        writer.submit(2, grid);
-        writer.finish();
-        assert(writer.snapshotsSubmitted() == 1);
-        assert(writer.failures().empty());
-    }
-    {
-        SnapshotWriter writer(dir + "/async", SnapshotMode::Async, 2, 5);
-        writer.submit(1, grid);
-        grid[0].state = State::S; // Writer must retain the submitted copy.
-        writer.submit(2, grid);
-        writer.submit(3, grid); // Forces waiting when Q=2.
-        writer.finish();
-        assert(writer.snapshotsSubmitted() == 3);
-        assert(writer.failures().empty());
-    }
+        using namespace mt26009;
 
-    for (const auto& file : {
-        dir + "/blocking_day0002.ppm",
-        dir + "/async_day0001.ppm",
-        dir + "/async_day0002.ppm",
-        dir + "/async_day0003.ppm"
-    }) {
-        assert(std::filesystem::exists(file));
-        std::ifstream in(file, std::ios::binary);
-        std::string header;
-        std::getline(in, header);
-        assert(header == "P6");
-        std::getline(in, header);
-        assert(header == "2 2");
-        std::getline(in, header);
-        assert(header == "255");
-        char pixel[3] = {};
-        in.read(pixel, 3);
-        assert(in.gcount() == 3);
-    }
+        const std::string dir = "MT26009_snapshot_test_output";
+        std::filesystem::remove_all(dir);
 
-    std::filesystem::remove_all(dir);
-    std::cout << "Snapshot tests passed.\n";
-    return 0;
+        Grid grid(4);
+        grid[0].state = State::I;
+        grid[1].state = State::R;
+        grid[2].state = State::V;
+        grid[3].state = State::D;
+
+        {
+            SnapshotWriter writer(
+                dir + "/blocking", SnapshotMode::Blocking, 1, 0);
+            writer.submit(2, grid);
+            writer.finish();
+
+            check(writer.snapshotsSubmitted() == 1,
+                  "Blocking snapshot submission count is incorrect.");
+            check(writer.failures().empty(),
+                  "Blocking snapshot unexpectedly reported a failure.");
+        }
+
+        {
+            SnapshotWriter writer(
+                dir + "/async", SnapshotMode::Async, 2, 5);
+
+            writer.submit(1, grid);
+            grid[0].state = State::S; // Submitted snapshot must retain I.
+            writer.submit(2, grid);
+            writer.submit(3, grid); // Forces waiting when Q=2.
+            writer.finish();
+
+            check(writer.snapshotsSubmitted() == 3,
+                  "Async snapshot submission count is incorrect.");
+            check(writer.failures().empty(),
+                  "Async snapshot unexpectedly reported a failure.");
+        }
+
+        const std::string blockingPixel =
+            readFirstPixel(dir + "/blocking_day0002.ppm");
+        const std::string asyncDay1Pixel =
+            readFirstPixel(dir + "/async_day0001.ppm");
+        const std::string asyncDay2Pixel =
+            readFirstPixel(dir + "/async_day0002.ppm");
+
+        // Day 1 was submitted before grid[0] changed from I to S.
+        // Day 2 was submitted after the mutation.
+        check(asyncDay1Pixel == blockingPixel,
+              "Async day-1 snapshot did not preserve the submitted grid copy.");
+        check(asyncDay1Pixel != asyncDay2Pixel,
+              "Async snapshots did not reflect the grid mutation between submissions.");
+
+        check(
+            std::filesystem::exists(dir + "/async_day0003.ppm"),
+            "Async day-3 snapshot file is missing.");
+
+        std::filesystem::remove_all(dir);
+        std::cout << "[PASS] Snapshot file, PPM header, queue, and copy-safety checks\n";
+        return EXIT_SUCCESS;
+    } catch (const std::exception& error) {
+        std::cerr << "[FAIL] Snapshot tests: " << error.what() << '\n';
+        return EXIT_FAILURE;
+    }
 }
