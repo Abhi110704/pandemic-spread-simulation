@@ -1,5 +1,0 @@
-"Experiment","Configuration","Repetitions","MedianSeconds","MinSeconds","MaxSeconds","StdDevSeconds","SpreadSeconds"
-"D4_WithinVsAcrossRuns","R1_T8_P8","5","58.05436","57.886837","61.978312","1.745652","4.091475"
-"D4_WithinVsAcrossRuns","R2_T4_P8","5","37.86119","37.712777","43.733704","2.600602","6.020927"
-"D4_WithinVsAcrossRuns","R4_T2_P8","5","29.817262","29.535431","30.117296","0.232119","0.581865"
-"D4_WithinVsAcrossRuns","R8_T1_P8","5","25.210416","25.091677","25.289135","0.085064","0.197458"

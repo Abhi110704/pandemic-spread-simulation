@@ -1,4 +1,4 @@
-﻿# Build products
+# Build products
 /build/
 /out/
 /x64/
@@ -28,10 +28,17 @@ CTestTestfile.cmake
 *.sln
 .vs/
 
-# Generated snapshots and temporary test outputs
+# Data, experiment outputs, reports and generated artifacts
+/results/
+/*.pdf
+/**/*.pdf
+*.csv
 *.ppm
-/results/snapshot_failure/
-/results/test_run/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
 
 # Python generated files
 __pycache__/
@@ -42,18 +49,4 @@ venv/
 # Local Git/editor files
 .DS_Store
 Thumbs.db
-
-# Superseded Part D root-level backups and generated snapshots
-/results/PartD/*.csv
-/results/PartD/*.json
-
-# Superseded Part E experiments and pilot runs
-/results/PartE/Experiment_20261030_221050/
-/results/PartE/Experiment_20261031_005448/
-/results/PartE/pilot/
-/results/PartE/*.csv
-/results/PartE/*.log
-
-# Temporary smoke-test and diagnostic outputs in results root
-/results/*.csv
-/results/*.log
+desktop.ini

@@ -1,5 +1,0 @@
-"Experiment","Configuration","Repetitions","MedianSeconds","MinSeconds","MaxSeconds","StdDevSeconds","SpreadSeconds"
-"D2_WeakScaling","N1000_T1_cellsPerThread_1000000","5","4.42214","4.33046","4.45341","0.058157","0.12295"
-"D2_WeakScaling","N1414_T2_cellsPerThread_999698","5","6.13464","5.80471","6.25152","0.210589","0.44681"
-"D2_WeakScaling","N2000_T4_cellsPerThread_1000000","5","8.23067","8.21311","8.25218","0.01572","0.03907"
-"D2_WeakScaling","N2828_T8_cellsPerThread_999698","5","14.114","14.0009","14.1571","0.067446","0.1562"
