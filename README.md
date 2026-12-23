@@ -1,7 +1,5 @@
-# CSE600 Assignment 3 — Pandemic Spread Simulation
+# Pandemic Spread Simulation
 
-**Author:** Abhiyanshu Anand
-**Roll Number:** MT26009
 **Language:** C++17
 **Build system:** CMake
 **Tested compiler:** MSVC / Visual Studio 2022
@@ -14,7 +12,7 @@ The model includes five states: S (Susceptible), I (Infected), R (Recovered), V 
 
 The implementation supports sequential and parallel simulation, blocking and asynchronous PPM snapshots, concurrent parameter sweeps, performance experiments, and epidemiological analysis. Double-buffered grid updates and deterministic random-number generation allow results to be compared across execution strategies and thread counts.
 
-## 2. Assignment Implementation
+## 2. Implementation
 
 ### Part A — Sequential Simulation
 
@@ -111,12 +109,12 @@ The SIR comparison uses a fitted transmission parameter. It compares two differe
 
 ## AI Tool Usage
 
-This assignment used ChatGPT as an auxiliary development and documentation aid. The disclosure, scope of assistance, representative prompts, and human verification responsibilities are documented in [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
+This project used ChatGPT as an auxiliary development and documentation aid. The disclosure, scope of assistance, representative prompts, and human verification responsibilities are documented in [`docs/AI_USAGE.md`](docs/AI_USAGE.md).
 
 ## 3. Project Structure
 
 ```text
-MT26009_OOPD_A3/
+pandemic-spread-simulation/
 ├── CMakeLists.txt
 ├── README_MT26009.md
 ├── .gitignore
@@ -275,8 +273,3 @@ Performance measurements are machine-specific and should not be interpreted as u
 - Benchmark results depend on hardware, operating-system scheduling, compiler, and background workload.
 - The sweep time limit controls dispatch of new jobs; it does not forcibly terminate simulations already running.
 
-## 9. Author
-
-**Abhiyanshu Anand**
-**MT26009**
-CSE600 — Assignment 3
