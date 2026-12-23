@@ -37,8 +37,8 @@ Worker and chunk counts are configurable. Parallel results are validated against
 Run the Part B validation scripts:
 
 ```powershell
-.\scripts\MT26009_test_parallel.ps1
-.\scripts\MT26009_test_partB_all.ps1
+.\scripts\test_parallel.ps1
+.\scripts\test_partB_all.ps1
 ```
 
 The automated validation covers thread counts 1, 2, 3, 4, 7, 8, and 16, with all three partition strategies.
@@ -85,7 +85,7 @@ Detailed methodology, graphs, and verified benchmark data:
 Run an experiment using:
 
 ```powershell
-.\scripts\MT26009_run_partD.ps1 -Experiment D1
+.\scripts\run_partD.ps1 -Experiment D1
 ```
 
 Supported selections are `D1`, `D2`, `D3`, `D4`, `D5`, and `ALL`.
@@ -96,7 +96,7 @@ The experiments examine natural epidemic extinction, transmission probability, v
 
 The main report is:
 
-`results/PartE/Analysis/MT26009_PartE_Analysis.md`
+`results/PartE/Analysis/PartE_Analysis.md`
 
 Supporting evidence is stored in:
 
@@ -116,11 +116,11 @@ This project used ChatGPT as an auxiliary development and documentation aid. The
 ```text
 pandemic-spread-simulation/
 ├── CMakeLists.txt
-├── README_MT26009.md
+├── README_.md
 ├── .gitignore
 ├── docs/
 │   ├── AI_USAGE.md
-│   └── MT26009_Assignment3_Specification.pdf
+│   └── pandemic_simulation_Specification.pdf
 ├── include/
 ├── src/
 ├── tests/
@@ -136,7 +136,7 @@ pandemic-spread-simulation/
         └── Threshold_Experiment_20261031_013547/
 ```
 
-All C++ source, header, test, and script files use the `MT26009_` prefix.
+All C++ source, header, test, and script files use the `` prefix.
 
 ## 4. Build and Test
 
@@ -150,7 +150,7 @@ cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
 ```
 
-Main executable: `build/Release/MT26009_Assignment3.exe`
+Main executable: `build/Release/pandemic_simulation.exe`
 
 ### Linux — GCC
 
@@ -165,44 +165,44 @@ ctest --test-dir build --output-on-failure
 Display all available options:
 
 ```powershell
-.\build\Release\MT26009_Assignment3.exe --help
+.\build\Release\pandemic_simulation.exe --help
 ```
 
 ### Sequential execution
 
 ```powershell
-.\build\Release\MT26009_Assignment3.exe `
+.\build\Release\pandemic_simulation.exe `
   --N 100 --days 30 --infected 20 --seed 42 `
-  --fixed-days --output results\MT26009_sequential.csv
+  --fixed-days --output results\sequential.csv
 ```
 
 ### Persistent thread pool
 
 ```powershell
-.\build\Release\MT26009_Assignment3.exe `
+.\build\Release\pandemic_simulation.exe `
   --N 100 --days 30 --infected 20 --seed 42 `
   --parallel --threads 4 --chunks 12 `
   --strategy square-blocks --fixed-days `
-  --output results\MT26009_parallel.csv
+  --output results\parallel.csv
 ```
 
 ### Thread-per-day
 
 ```powershell
-.\build\Release\MT26009_Assignment3.exe `
+.\build\Release\pandemic_simulation.exe `
   --N 50 --days 20 --infected 10 --seed 42 `
   --chunks 7 --thread-per-day --fixed-days `
-  --output results\MT26009_thread_per_day.csv
+  --output results\thread_per_day.csv
 ```
 
 ### Parameter sweep
 
 ```powershell
-.\build\Release\MT26009_Assignment3.exe `
+.\build\Release\pandemic_simulation.exe `
   --N 100 --days 200 --infected 10 --seed 42 `
   --sweep --sweep-beta 0.04,0.08,0.12 `
   --sweep-vaccinated 0,0.3 --sweep-seeds 3 `
-  --sweep-concurrency 2 --sweep-output results\MT26009_sweep.csv
+  --sweep-concurrency 2 --sweep-output results\sweep.csv
 ```
 
 ### Main command-line options

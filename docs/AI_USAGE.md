@@ -1,12 +1,9 @@
 # AI Tool Usage and Prompt Record
 
-**Assignment:** CSE600 — Assignment 3: Parallel and Asynchronous Simulation of Pandemic Spread  
-**Student:** Abhiyanshu Anand  
-**Roll Number:** MT26009
 
 ## 1. AI tool used
 
-ChatGPT (large language model) was used as an assistance tool during the development and documentation of this assignment.
+ChatGPT (large language model) was used as an assistance tool during the development and documentation of this project.
 
 The LLM was used through conversation-based prompts. It was not embedded in the C++ simulator, did not make runtime infection decisions, and is not a dependency of the submitted simulation executable.
 
@@ -14,7 +11,7 @@ The LLM was used through conversation-based prompts. It was not embedded in the 
 
 AI assistance was used for the following supporting activities:
 
-- Breaking down the assignment specification into implementation requirements and a development checklist.
+- Breaking down the project specification into implementation requirements and a development checklist.
 - Discussing C++ architecture for the sequential model, double-buffered updates, deterministic random-number generation, parallel workers, and a persistent thread pool.
 - Explaining concurrency concepts, partitioning strategies, futures, task completion, and safe asynchronous file writing.
 - Reviewing error messages and helping diagnose build, test, and PowerShell scripting problems.
@@ -31,7 +28,7 @@ The following are representative examples reconstructed from the development wor
 
 ### Understanding the specification and planning
 
-> Read the assignment specification carefully. Break it down part by part, list every implementation and validation requirement, and help me build a checklist so that no rubric item is missed.
+> Read the project specification carefully. Break it down part by part, list every implementation and validation requirement, and help me build a checklist so that no rubric item is missed.
 
 ### Designing the simulation
 
@@ -61,13 +58,13 @@ The following are representative examples reconstructed from the development wor
 
 ### Documentation and final review
 
-> Review the assignment deliverables against the specification. Identify missing requirements, unsupported claims, inconsistent paths, and tests that still need evidence. Do not mark a requirement complete unless the available output supports it.
+> Review the project deliverables against the specification. Identify missing requirements, unsupported claims, inconsistent paths, and tests that still need evidence. Do not mark a requirement complete unless the available output supports it.
 
 ## 4. Human responsibility and verification
 
 The student remained responsible for the submitted work, including:
 
-- Reviewing the assignment requirements and deciding the implementation scope.
+- Reviewing the project requirements and deciding the implementation scope.
 - Integrating and adapting code into the project.
 - Building and running the C++ application and test suite.
 - Running the benchmark and epidemiological experiments.
