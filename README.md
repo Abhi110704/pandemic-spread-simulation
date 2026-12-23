@@ -4,6 +4,18 @@
 **Build system:** CMake
 **Tested compiler:** MSVC / Visual Studio 2022
 
+## About
+
+A stochastic pandemic-spread simulation written in C++17. Individuals on an N x N grid move between susceptible, infected, recovered, vaccinated, and deceased states, with configurable transmission, infectious duration, mortality, vaccination, masks, and lockdown thresholds. Results are deterministic for a given seed, so sequential and parallel runs can be compared exactly.
+
+**Key features:**
+- Sequential simulation with daily CSV output and grid checksums
+- Parallel execution with thread-per-day and persistent thread-pool modes
+- Three work-distribution strategies: row strips, square blocks, and interleaved rows
+- Blocking and asynchronous PPM snapshots with a bounded write queue
+- Concurrent parameter sweeps across transmission, vaccination, and seed values
+- Performance and epidemiological analysis with automated tests
+
 ## 1. Project Overview
 
 This project implements a stochastic pandemic-spread simulation on an N × N grid. Each cell represents one individual.
